@@ -1,0 +1,484 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Discovery Insure – Benefits & Covers Explorer (v3.1 · Sky/Star)</title>
+  <!-- Free hosted fonts & icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/feather-icons@4.29.1/dist/feather.min.js" defer></script>
+  <style>
+    :root {
+      /* White background with Sky/Star color scheme */
+      --bg: #ffffff;
+      --bg-2: linear-gradient(180deg,#ffffff 0%, #fafafa 100%);
+      --card: #ffffff;
+      --ink: #292b2c; /* primary text & icons - dark charcoal */
+      --muted: #114b8a; /* muted - medium blue */
+      --accent: #00d6ff; /* accents - sky cyan */
+      --accent-2: #00a0d2; /* star blue */
+      --accent-light: #e0f7ff; /* light accent for active/filled controls - very light cyan */
+      --hover: #f0fbff; /* very light cyan/white hover */
+      --border: #00a0d2; /* strong border - star blue */
+      --border-soft: rgba(0, 214, 255, 0.15); /* soft border - sky cyan at 15% */
+      --active-ring-color: rgba(0, 214, 255, 0.2); /* active ring - sky cyan at 20% */
+      --active-ring-width: 2px;
+      --warning: #ffd166;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Ubuntu", "Cantarell", "Fira Sans";
+    }
+    header { position: sticky; top: 0; z-index: 60; backdrop-filter: blur(8px); background: var(--bg-2); border-bottom: 1px solid var(--border); }
+    .wrap { max-width: 1240px; margin: 0 auto; padding: 1rem 1.2rem; }
+    .brandbar { display:flex; align-items:center; gap:.75rem; }
+    .logo { width: 36px; height: 36px; display:grid; place-items:center; border-radius: 10px; background: var(--accent-light); }
+    .logo svg { width: 26px; height: 26px; }
+    .brandbar h1 { font-size: 1.15rem; margin: 0; letter-spacing: .3px; }
+    .subtitle { color: var(--muted); font-size: .9rem; }
+    .actions { display:flex; gap:.4rem; margin-left:auto; }
+    .btn { appearance:none; border:1px solid var(--border-soft); background: var(--card); color: var(--ink); border-radius:10px; padding:.45rem .7rem; font-weight:600; cursor:pointer; }
+    .btn.primary { background: var(--accent-light); color: var(--ink); border-color: var(--border-soft); }
+    .btn:hover { background: var(--hover); border-color: var(--border-soft); color: var(--ink); transform: none; }
+
+    .hero { display:grid; grid-template-columns: 1fr; gap: 1.5rem; align-items: center; padding: 2rem 1.2rem 1.2rem; }
+    .hero-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 1.25rem; padding-left: calc(1.25rem + 2.5%); padding-right: calc(1.25rem + 2.5%); box-shadow: 0 8px 18px rgba(0,0,0,.06); }
+    .hero-card h2 { margin-top: 0; font-size: 1.6rem; }
+    .hero-badges { display:flex; gap:.6rem; flex-wrap: wrap; }
+    .badge { border: 1px solid var(--border); color: var(--muted); padding: .35rem .6rem; border-radius: 999px; font-size: .8rem; background: transparent; }
+    .cover-tabs { display:flex; gap:.4rem; flex-wrap: wrap; margin-top: .75rem; }
+    .cover-tabs button { appearance: none; border: 1px solid var(--border-soft); background: var(--card); color: var(--ink); border-radius: 999px; padding: .55rem .9rem; cursor: pointer; font-weight: 600; transition: transform .08s ease, background .2s ease, border-color .2s ease; }
+    .cover-tabs button.active { background: var(--accent-light); border-color: var(--border-soft); color: var(--ink); box-shadow: 0 0 0 var(--active-ring-width) var(--active-ring-color); }
+    .cover-tabs button:hover { transform: none; background: var(--hover); border-color: var(--border-soft); color: var(--ink); }
+    .controls { display:flex; gap:.6rem; align-items:center; margin-top:.7rem; }
+    .controls select, .controls input[type='search'] { border-radius: 12px; border:1px solid var(--border-soft); background: var(--card); color: var(--ink); padding:.5rem .6rem; }
+
+    .grid { display:grid; grid-template-columns: 1fr; gap: 1rem; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 1rem; box-shadow: 0 8px 20px rgba(0,0,0,.3); }
+    .card h3 { margin: .2rem 0 1rem; }
+    .list { list-style: none; padding: 0; margin: 0; }
+    .list li { display:flex; gap:.6rem; align-items:flex-start; padding: .5rem .25rem; border-left: 2px solid transparent; }
+    .list li.ok { border-left-color: var(--accent); }
+    .list li.warn { border-left-color: var(--warning); }
+    .list li svg { flex: 0 0 20px; margin-top: .2rem; }
+    .muted { color: var(--muted); }
+
+    .kpi { display:grid; grid-template-columns: repeat(2,1fr); gap: .75rem; }
+    .kpi .item { background: linear-gradient(180deg,#ffffff,#f7f7f7); border:1px solid var(--border-soft); border-radius: 12px; padding:.9rem 1rem; min-height:72px; display:flex; flex-direction:column; justify-content:space-between; }
+    .item .label { color: var(--muted); font-size:.8rem; margin:0; }
+    .item .value { font-size:1.1rem; font-weight:700; white-space:nowrap; display:block; }
+
+    .accordion { border:1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    .accordion details { background: var(--card); }
+    .accordion summary { cursor: pointer; display:flex; align-items:center; gap:.6rem; padding: .8rem 1rem; font-weight: 700; }
+    .accordion .panel { padding: .6rem 1rem 1rem; border-top:1px dashed var(--border); }
+    .pill { display:inline-flex; align-items:center; gap:.4rem; padding:.25rem .5rem; border-radius:999px; border:1px solid var(--border); color: var(--muted); font-size:.75rem; }
+
+    .compare { display:grid; grid-template-columns: 1fr; gap:.8rem; }
+    .compare .col { border:1px solid var(--border-soft); border-radius:12px; padding:.8rem; background: var(--card); }
+    .compare h4 { margin:.2rem 0 .5rem; }
+
+    /* Slider area (card-side media viewer) */
+    .slider { position: relative; overflow: hidden; border-radius: 12px; border:1px solid var(--border-soft); background: var(--card); }
+    /* Increased slider height (x3 of previous 90px -> 270px) and fixed sizing */
+    .slider-viewport { width: 100%; height: 270px; overflow: hidden; }
+    .slider-track { display:flex; transition: transform .36s ease; will-change: transform; }
+    .slide { min-width: 100%; box-sizing: border-box; padding: .2rem; display:flex; align-items:center; justify-content:center; }
+    .slide img { width: 100%; height:270px; object-fit:cover; border-radius:6px; border:1px solid var(--border-soft); filter: brightness(.82); }
+    /* overlay headline that appears only on first slide */
+    .slider-overlay { position:absolute; left:16px; top:16px; color:#fff; background: linear-gradient(0deg, rgba(0,0,0,0.4), rgba(0,0,0,0.25)); padding:.4rem .6rem; border-radius:8px; font-weight:700; display:none; }
+    /* dots pagination centered at bottom */
+    .slider-dots { position:absolute; left:50%; transform:translateX(-50%); bottom:10px; display:flex; gap:.4rem; }
+    .slider-dots button { width:10px; height:10px; border-radius:50%; border: none; background: rgba(255,255,255,0.6); padding:0; cursor:pointer; box-shadow: 0 2px 6px rgba(0,0,0,.12); }
+    .slider-dots button.active { background: var(--accent); box-shadow: 0 2px 8px rgba(0,160,210,.24); }
+
+    .card-main { grid-column: span 1; }
+    .card-side { grid-column: span 1; }
+    /* Cap card-side height to accommodate the larger slider and prevent expansion */
+    .card-side { max-height: 340px; overflow: hidden; }
+
+    @media (min-width: 1200px) { .grid { grid-template-columns: repeat(12, 1fr); } .kpi { grid-template-columns: repeat(4,1fr); } .compare { grid-template-columns: repeat(3, 1fr); } .card-main { grid-column: span 7; } .card-side { grid-column: span 5; } }
+    @media print { body { background:#fff; color:#111; } header, .actions { display:none; } .card { box-shadow:none; border-color:#ddd; } .wrap { max-width: 100%; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap brandbar">
+      <div>
+        <h1>Benefits & Insured Events Overview</h1>
+      </div>
+    </div>
+  </header>
+
+  <section class="wrap hero">
+    <div class="hero-card">
+      <p>Benefits and optional benefits in an insurance plan provide added value and flexibility beyond basic cover. Benefits are included features that enhance convenience and protection, such as car hire, towing, or emergency repairs. Optional benefits allow policyholders to customise their plan with extras like extended car hire, credit shortfall cover, or scratch and dent protection.<br><br>Covered events refer to the specific risks insured under the policy, such as theft, hijacking, fire, storm damage, or third-party liability. These events define when the insurer will compensate for financial loss. In exchange for regular premiums, the insurer agrees to provide these protections and services as outlined in the policy.</p>
+      <!-- Hero video from Pexels -->
+      <video style="width:100%;height:300px;object-fit:cover;border-radius:8px;margin-top:.6rem;" autoplay muted loop playsinline>
+        <source src="https://www.pexels.com/download/video/33733272/" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+      
+      <div class="cover-tabs" role="tablist" aria-label="Select cover type">
+        <button class="active" data-cover="comprehensive" role="tab" aria-selected="true">Benefits</button>
+        <button data-cover="tft" role="tab" aria-selected="false">Optional benefits</button>
+        <button data-cover="tp" role="tab" aria-selected="false">Covered events</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap grid" id="content">
+    <div class="card card-main">
+      <h3 id="content-heading">Benefits</h3>
+      <ul class="list" id="included"></ul>
+    </div>
+    <div class="card card-side">
+      <h3 id="card-side-heading"></h3>
+      <!-- Slider: images only (headline and text removed) -->
+      <div class="slider" id="media-slider" aria-roledescription="carousel">
+        <div class="slider-viewport"><div class="slider-track" id="slider-track"></div></div>
+        <div class="slider-overlay" id="slider-overlay" aria-hidden="true"></div>
+        <div class="slider-dots" id="slider-dots" aria-hidden="false"></div>
+      </div>
+      <!-- accordion removed as requested -->
+    </div>
+  </section>
+
+  <section class="wrap" style="margin-top: 1rem;">
+    <div class="kpi">
+      <div class="item"><div class="label">Included benefits (cover)</div><div class="value" id="kpi-included">—</div></div>
+      <div class="item"><div class="label">Optional benefits (plan)</div><div class="value" id="kpi-optional">—</div></div>
+      <div class="item"><div class="label">Value‑added services</div><div class="value" id="kpi-vas">—</div></div>
+      <div class="item"><div class="label">Policy & eligibility flags</div><div class="value" id="kpi-flags">—</div></div>
+    </div>
+  </section>
+
+  <section class="wrap" style="margin-top: 1rem;">
+    <div class="card">
+      <h3>Side‑by‑side comparison</h3>
+      <div class="compare" id="compare"></div>
+      <!-- Example hosted thumbnails for each comparison column (visual hint) -->
+      <div style="display:flex;gap:.8rem;margin-top:1rem;">
+        <img src="https://th.bing.com/th/id/OIP.k-v1kfP89_r0eFst4NiO5QHaEK?w=303&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="repair" style="width:120px;height:80px;object-fit:cover;border-radius:6px;border:1px solid var(--border-soft);" loading="lazy">
+        <img src="https://t4.ftcdn.net/jpg/03/60/01/69/240_F_360016913_eZT0UkrnnOe9QcS90CAwPCDfIVbjb5K5.jpg" alt="hire" style="width:120px;height:80px;object-fit:cover;border-radius:6px;border:1px solid var(--border-soft);" loading="lazy">
+        <img src="https://t4.ftcdn.net/jpg/05/08/74/79/360_F_508747910_Daom5E3XfZIvKH4zQV4xGDCYGZ56sDPP.jpg" alt="legal" style="width:120px;height:80px;object-fit:cover;border-radius:6px;border:1px solid var(--border-soft);" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+
+  <footer class="wrap" style="padding: 1.2rem 1.2rem 2rem;">
+    <div class="muted">Content summarises the Discovery Insure Plan Guide (effective 1 Dec 2025); operational rules and limits apply as recorded in plan documentation.</div>
+  </footer>
+
+  <script>
+    // Feather icons
+    document.addEventListener('DOMContentLoaded', () => { if (window.feather) { feather.replace(); } });
+
+    // Icons inline
+    const icoOk = `<svg viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'><circle cx='12' cy='12' r='10' stroke='var(--ink)' stroke-width='2'/><path d='M7.5 12.5l3 3 6-7' stroke='var(--ink)' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/></svg>`;
+    const icoWarn = `<svg viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'><circle cx='12' cy='12' r='10' stroke='var(--warning)' stroke-width='2'/><path d='M12 7v6' stroke='var(--warning)' stroke-width='2.2' stroke-linecap='round'/><circle cx='12' cy='16.5' r='1.2' fill='var(--warning)'/></svg>`;
+
+    // Tip helper
+    const tip = (text) => `<span style='border-bottom:1px dotted var(--muted);cursor:help;' title='${text.replace(/"/g, "'")}' aria-label='${text.replace(/"/g, "'")}'>(i)</span>`;
+
+    // Data model
+    const DATA = {
+      covers: {
+        comprehensive: {
+          included: [
+            { t: 'Roadside Assistance — 24/7 emergency support when vehicle breaks down or is in an incident', tag: 'roadside', type: 'ok', note: 'Towing to approved repairer, battery jump-start, fuel delivery, tyre help, locksmith support.' },
+            { t: 'Car Hire — Temporary rental via partners (typically 30 days on applicable plans)', tag: 'car-hire', type: 'ok', note: 'Arranged via partner networks for approved repair periods.' },
+            { t: 'Uber Benefit — Cash in lieu of car hire for flexible transport during claim process', tag: 'uber', type: 'ok', note: 'Cash alternative where hire is not required.' },
+            { t: 'DriveMe Service — Chauffeur support where injury prevents driving (up to R5,000; max 2 months)', tag: 'driveme', type: 'ok' },
+            { t: 'Excess Waiver — When telematics is fitted and third party is confirmed at fault', tag: 'excess-waiver', type: 'ok', note: 'Eligibility depends on telematics and fault confirmation.' },
+            { t: 'Credit Shortfall — Covers finance settlement gaps on total loss with documentation', tag: 'credit-shortfall', type: 'ok' },
+            { t: 'Write‑Off Accelerator — Declare total loss beyond chosen damage threshold', tag: 'write-off', type: 'ok' },
+            { t: 'Scratch & Dent Cover — Minor cosmetic damage (chips, dents) within specified limits', tag: 'scratch-dent', type: 'ok' },
+            { t: 'Vehicle Warranty — Mechanical/electrical coverage subject to age, mileage, and service history', tag: 'warranty', type: 'ok', note: 'Covers vehicles <10 years old, <250,000 km with up-to-date service history.' },
+            { t: 'Keys, Locks & Remote Replacement — Within stated limits', tag: 'keys', type: 'ok' },
+            { t: 'Towing & Storage — Following insured events with authorisation required', tag: 'towing', type: 'ok', note: 'Reimbursement may be capped if unapproved providers are used.' },
+            { t: 'Emergency Repairs — To prevent further damage (reimbursement within limits)', tag: 'emergency', type: 'ok' },
+            { t: 'Legal Support Services — Telephonic/online guidance on documentation, disputes, recovery', tag: 'legal-support', type: 'ok' },
+            { t: 'Trauma Cover — Professional counselling after hijacking or major collision events', tag: 'trauma', type: 'ok' }
+          ]
+        },
+        tft: {
+          included: [
+            { t: 'Multivehicle Cover — Extend benefits across multiple vehicles in household', tag: 'multivehicle', type: 'ok' },
+            { t: 'Car Hire Extension — Extend from 30 days to 60 days (optional add-on)', tag: 'car-hire-ext', type: 'ok' },
+            { t: 'Excess Waiver Optional Add-on — Telematics-based third-party fault confirmation', tag: 'excess-waiver-opt', type: 'ok' },
+            { t: 'Credit Shortfall Optional — Additional coverage for finance gaps on total loss', tag: 'credit-shortfall-opt', type: 'ok' },
+            { t: 'Write‑Off Accelerator Optional — Choose damage threshold to trigger total loss declaration', tag: 'write-off-opt', type: 'ok' },
+            { t: 'Scratch & Dent Premium — Enhanced limits and faster claims processing', tag: 'scratch-dent-opt', type: 'ok' },
+            { t: 'Vehicle Warranty Extension — Coverage beyond manufacturer warranty or age limits', tag: 'warranty-opt', type: 'ok' },
+            { t: 'Home Assist — Emergency support for electricity & plumbing, locksmith at home (within limits)', tag: 'home-assist', type: 'ok' },
+            { t: 'Direction Assist & Trip Monitor — Navigation support and journey monitoring via app', tag: 'trip-monitor', type: 'ok' },
+            { t: 'Legal Support Premium — Extended legal guidance for complex disputes and recovery', tag: 'legal-premium', type: 'ok' }
+          ]
+        },
+        tp: {
+          included: [
+            { t: 'Loss or damage to your vehicle — Covers theft, hijack, hail, storm, fire, lightning, explosion, malicious or accidental damage. Sound equipment covered only with forcible entry.', tag: 'Loss or damage to your vehicle', type: 'ok', note: 'Towing to approved repairer, battery jump-start, fuel delivery, tyre help, locksmith support.'},
+            { t: 'Windscreen & glass damage — Covers windscreen and window glass damage with comprehensive cover.', tag: 'Windscreen & glass damage', type: 'ok' },
+            { t: 'Third party liability — Covers compensation for accidental death, injury, or property damage.', tag: 'Third party liability', type: 'ok'},
+          ]
+        }
+      },
+      optionalByPlan: {
+        essential: [
+          { t: `Car hire (optional ${tip('30 days; arranged via contact centre; subject to approval.')})`, tag: 'car-hire' },
+          { t: 'Uber Benefit (cash‑in‑lieu of car hire; R2,000, or R1,000 if Xpress Repairs applies)', tag: 'uber' },
+          { t: `DriveMe (mobility where injury prevents driving; up to R5,000; max 2 months)`, tag: 'driveme' },
+          { t: `Excess Waiver ${tip('Telematics required; legal team confirms third‑party at fault.')}`, tag: 'excess-waiver' },
+          { t: 'Credit Shortfall (gap between settlement value and outstanding finance)', tag: 'credit-shortfall' },
+          { t: 'Write‑Off Accelerator (declare total loss beyond selected damage %)', tag: 'write-off' },
+          { t: 'Scratch & Dent Cover (chips/dents/scratches within limits; pre‑inspection via app)', tag: 'scratch-dent' },
+          { t: `Vehicle Warranty ${tip('<10 years; <250,000 km; service history up to date; RMI‑approved workshop.')}`, tag: 'warranty' }
+        ],
+        classic: [
+          { t: `Car hire (included 30 days; extendable to 60 days ${tip('extension optional')})`, tag: 'car-hire' },
+          { t: 'Uber Benefit (cash‑in‑lieu of car hire; R2,000, or R1,000 if Xpress Repairs applies)', tag: 'uber' },
+          { t: `DriveMe (mobility where injury prevents driving; up to R5,000; max 2 months)`, tag: 'driveme' },
+          { t: `Excess Waiver ${tip('Telematics required; legal team confirms third‑party at fault.')}`, tag: 'excess-waiver' },
+          { t: 'Credit Shortfall (gap between settlement value and outstanding finance)', tag: 'credit-shortfall' },
+          { t: 'Write‑Off Accelerator (declare total loss beyond selected damage %)', tag: 'write-off' },
+          { t: 'Scratch & Dent Cover (chips/dents/scratches within limits; pre‑inspection via app)', tag: 'scratch-dent' },
+          { t: `Vehicle Warranty ${tip('<10 years; <250,000 km; service history up to date; RMI‑approved workshop.')}`, tag: 'warranty' }
+        ],
+        purple: [
+          { t: `Car hire (included 30 days; extendable to 60 days ${tip('extension optional')})`, tag: 'car-hire' },
+          { t: 'Uber Benefit (cash‑in‑lieu of car hire; R2,000, or R1,000 if Xpress Repairs applies)', tag: 'uber' },
+          { t: `DriveMe (mobility where injury prevents driving; up to R5,000; max 2 months)`, tag: 'driveme' },
+          { t: `Excess Waiver ${tip('Telematics required; legal team confirms third‑party at fault.')}`, tag: 'excess-waiver' },
+          { t: 'Credit Shortfall (gap between settlement value and outstanding finance)', tag: 'credit-shortfall' },
+          { t: 'Write‑Off Accelerator (declare total loss beyond selected damage %)', tag: 'write-off' },
+          { t: 'Scratch & Dent Cover (chips/dents/scratches within limits; pre‑inspection via app)', tag: 'scratch-dent' },
+          { t: `Vehicle Warranty ${tip('<10 years; <250,000 km; service history up to date; RMI‑approved workshop.')}`, tag: 'warranty' }
+        ]
+      },
+      services: [
+        { t: 'Roadside Assistance (tow to approved repairer; jump‑start; limited fuel; tyre help; locksmith)', tag: 'roadside' },
+        { t: 'Direction Assist & Trip Monitor (navigation support; journey monitoring)', tag: 'trip' },
+        { t: 'Home Assist (electricity & plumbing emergencies; locksmith at home, within limits)', tag: 'home' },
+        { t: 'Legal Support (telephonic/online guidance on documentation, disputes, recovery)', tag: 'legal-support' }
+      ],
+      rules: [
+        { t: 'Towing authorisation is required; use approved providers. Reimbursement may be capped if unapproved.', tag: 'providers' },
+        { t: 'Telematics required for certain benefits (e.g., Excess Waiver, Write‑Off Accelerator).', tag: 'telematics' },
+        { t: 'Territorial limits apply; cross‑border repairs may require repatriation to South Africa.', tag: 'territory' },
+        { t: 'Excess applies per event; voluntary and compulsory components per Excess Annexure.', tag: 'excess' },
+        { t: 'Vehicle Warranty eligibility: <10 years old; <250,000 km; service history compliant; RMI‑approved workshop.', tag: 'warranty-elig' },
+        { t: 'New‑for‑old replacement thresholds differ by plan (Essential/Classic <12 months; Purple <24 months).', tag: 'replacement' }
+      ],
+      compare: {
+        comprehensive: [ 'Roadside Assistance', 'Car Hire & Mobility Solutions', 'Financial Protection (Excess Waiver, Credit Shortfall)', 'Vehicle Care (Warranty, Scratch & Dent)', 'Emergency Repairs', 'Keys & Locks Replacement', 'Legal Support', 'Trauma Counselling' ],
+        tft: [ 'Multivehicle Cover', 'Car Hire Extension (to 60 days)', 'Optional Excess Waiver', 'Optional Credit Shortfall', 'Optional Write-Off Accelerator', 'Premium Scratch & Dent', 'Extended Warranty', 'Home Assist', 'Trip Monitor & Navigation' ],
+        tp: [ 'Third-Party Liability', 'Collision Damage', 'Theft & Hijacking', 'Fire & Explosion', 'Storm & Hail Damage', 'Malicious Damage', 'Glass & Windscreen', 'Flood & Water Damage', 'Legal Liability Protection', '— Own-Vehicle Damage NOT Covered —' ]
+      }
+    };
+
+    const els = {
+      included: document.getElementById('included'),
+      kpiIncluded: document.getElementById('kpi-included'),
+      kpiOptional: document.getElementById('kpi-optional'),
+      kpiVas: document.getElementById('kpi-vas'),
+      kpiFlags: document.getElementById('kpi-flags'),
+      compare: document.getElementById('compare')
+    };
+
+    let currentCover = 'comprehensive';
+
+    // Aggregate optional benefits across plans (no plan-selection UI)
+    function getAllOptional() {
+      const seen = new Set();
+      const out = [];
+      Object.values(DATA.optionalByPlan).forEach(arr => {
+        arr.forEach(item => {
+          if (!item.tag) {
+            out.push(item);
+            return;
+          }
+          if (!seen.has(item.tag)) {
+            seen.add(item.tag);
+            out.push(item);
+          }
+        });
+      });
+      return out;
+    }
+
+    function renderList(target, items) {
+      target.innerHTML = items.map(item => {
+        const icon = item.type === 'warn' ? icoWarn : icoOk;
+        return `<li class='${item.type || 'ok'}'>${icon}<div><div>${item.t}</div>${item.note ? `<div class='muted'>${item.note}</div>` : ''}</div></li>`;
+      }).join('');
+    }
+
+    function renderCompare() {
+      const c = DATA.compare;
+      const cols = [
+        { key: 'comprehensive', title: 'Benefits' },
+        { key: 'tft', title: 'Optional benefits (incl. multivehicle)' },
+        { key: 'tp', title: 'Covered events' }
+      ];
+      const imgs = {
+        comprehensive: 'https://th.bing.com/th/id/OIP.k-v1kfP89_r0eFst4NiO5QHaEK?w=303&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3',
+        tft: 'https://t4.ftcdn.net/jpg/03/60/01/69/240_F_360016913_eZT0UkrnnOe9QcS90CAwPCDfIVbjb5K5.jpg',
+        tp: 'https://t4.ftcdn.net/jpg/05/08/74/79/360_F_508747910_Daom5E3XfZIvKH4zQV4xGDCYGZ56sDPP.jpg'
+      };
+      compare.innerHTML = cols.map(col => {
+        const items = c[col.key].map(x => `<li>${x}</li>`).join('');
+        return `<div class='col'><img src='${imgs[col.key]}' alt='${col.title}' style='width:100%;height:160px;object-fit:cover;border-radius:8px;margin-bottom:.6rem;' loading='lazy'><h4>${col.title}</h4><ul class='list'>${items}</ul></div>`;
+      }).join('');
+    }
+
+    // Slider logic: renders slides for the active cover and allows navigation
+    const slider = {
+      track: null,
+      overlay: null,
+      dotsContainer: null,
+      idx: 0,
+      count: 0,
+      autoplayId: null,
+      autoplayDelay: 3000
+    };
+
+    const slideImages = {
+      roadside: 'https://th.bing.com/th/id/OIP.k-v1kfP89_r0eFst4NiO5QHaEK?w=303&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3',
+      'car-hire': 'https://t4.ftcdn.net/jpg/03/60/01/69/240_F_360016913_eZT0UkrnnOe9QcS90CAwPCDfIVbjb5K5.jpg',
+      uber: 'https://t4.ftcdn.net/jpg/05/08/74/79/360_F_508747910_Daom5E3XfZIvKH4zQV4xGDCYGZ56sDPP.jpg',
+      driveme: 'https://images.pexels.com/photos/210019/pexels-photo-210019.jpeg',
+      'excess-waiver': 'https://t3.ftcdn.net/jpg/01/16/52/44/240_F_116524429_kQK1YDyfYLRpY6P7R9kX1Nw8GQ0bN6a7.jpg',
+      'warranty': 'https://t4.ftcdn.net/jpg/02/34/56/78/240_F_2345678_sample.jpg'
+    };
+
+    function makeSlide(item) {
+      const img = slideImages[item.tag] || 'https://t4.ftcdn.net/jpg/05/15/30/57/240_F_515305790_58wwwoB0DbvAidgDZbK7U3ZPhUvvfjzy.jpg';
+      // images-only slides (no text)
+      return `<div class='slide' role='group' aria-roledescription='slide'><img src='${img}' alt='' loading='lazy'></div>`;
+    }
+
+    function clearAutoplay() {
+      if (slider.autoplayId) { clearInterval(slider.autoplayId); slider.autoplayId = null; }
+    }
+
+    function startAutoplay() {
+      clearAutoplay();
+      slider.autoplayId = setInterval(() => {
+        slider.idx = (slider.idx + 1) % slider.count; updateSliderPosition(); updateDots(); updateOverlay();
+      }, slider.autoplayDelay);
+    }
+
+    function renderSliderForCover(coverKey) {
+      const elTrack = document.getElementById('slider-track');
+      const elOverlay = document.getElementById('slider-overlay');
+      const elDots = document.getElementById('slider-dots');
+      if (!elTrack || !elOverlay || !elDots) return;
+      slider.track = elTrack; slider.overlay = elOverlay; slider.dotsContainer = elDots;
+      const cover = DATA.covers[coverKey];
+      const items = cover && cover.included ? cover.included : [];
+      slider.count = Math.max(1, items.length);
+      slider.idx = 0;
+      // build slides (images only)
+      elTrack.innerHTML = items.map(it => makeSlide(it)).join('');
+      // build dots
+      elDots.innerHTML = '';
+      for (let i = 0; i < slider.count; i++) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.dataset.index = i;
+        btn.addEventListener('click', (e) => { slider.idx = Number(e.currentTarget.dataset.index); updateSliderPosition(); updateDots(); updateOverlay(); startAutoplay(); });
+        elDots.appendChild(btn);
+      }
+      updateDots();
+      updateSliderPosition();
+      // overlay text mapping (only visible on first slide)
+      const hmap = { comprehensive: 'Benefits', tft: 'Optional benefits', tp: 'Covered events' };
+      elOverlay.textContent = hmap[coverKey] || '';
+      updateOverlay();
+      startAutoplay();
+    }
+
+    function updateSliderPosition() {
+      if (!slider.track) return;
+      const w = slider.track.parentElement.offsetWidth;
+      slider.track.style.transform = `translateX(-${slider.idx * w}px)`;
+    }
+
+    function updateDots() {
+      if (!slider.dotsContainer) return;
+      Array.from(slider.dotsContainer.children).forEach((b, i) => { b.classList.toggle('active', i === slider.idx); });
+    }
+
+    function updateOverlay() {
+      if (!slider.overlay) return;
+      slider.overlay.style.display = (slider.idx === 0 && slider.overlay.textContent) ? 'block' : 'none';
+    }
+
+    function initSliderControls() {
+      // no prev/next controls by request; dots and autoplay handle navigation
+      window.addEventListener('resize', updateSliderPosition);
+    }
+
+
+    function renderAll() {
+      const cover = DATA.covers[currentCover];
+      const optional = getAllOptional();
+      renderList(els.included, cover.included);
+      els.kpiIncluded.textContent = cover.included.length;
+      els.kpiOptional.textContent = optional.length;
+      els.kpiVas.textContent = DATA.services.length;
+      els.kpiFlags.textContent = DATA.rules.length;
+      renderCompare();
+        // render media slider for active cover
+        renderSliderForCover(currentCover);
+    }
+
+    function bindUI() {
+      // tabs
+      const buttons = document.querySelectorAll('.cover-tabs button');
+      const contentHeading = document.getElementById('content-heading');
+      const headingMap = {
+        comprehensive: 'Benefits',
+        tft: 'Optional benefits',
+        tp: 'Covered events'
+      };
+      
+      buttons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          buttons.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          currentCover = btn.getAttribute('data-cover');
+          if (contentHeading) {
+            contentHeading.textContent = headingMap[currentCover];
+          }
+          renderAll();
+          // update card-side heading (kept blank) to match overlay mapping if needed
+          const cardHeading = document.getElementById('card-side-heading');
+          if (cardHeading) { cardHeading.textContent = ''; }
+        });
+      });
+      // initialize slider controls after DOM is ready
+      initSliderControls();
+      // plan-selection removed — optional benefits are aggregated site-wide
+      // no filter or header action buttons (removed)
+    }
+
+    function filter() {
+      // filter removed
+    }
+
+    // init
+    bindUI();
+    renderAll();
+  </script>
+</body>
+</html>
